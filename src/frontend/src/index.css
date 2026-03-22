@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Main bg: #F8FAFC → oklch(0.984 0.003 247) */
+    --background: 0.984 0.003 247;
+    /* Foreground: #111827 → oklch(0.208 0.024 264) */
+    --foreground: 0.208 0.024 264;
+    /* Cards: white */
+    --card: 1 0 0;
+    --card-foreground: 0.208 0.024 264;
+    --popover: 1 0 0;
+    --popover-foreground: 0.208 0.024 264;
+    /* Primary: purple #6D28D9 → oklch(0.491 0.27 293) */
+    --primary: 0.491 0.27 293;
+    --primary-foreground: 1 0 0;
+    /* Secondary: light gray */
+    --secondary: 0.965 0.005 247;
+    --secondary-foreground: 0.208 0.024 264;
+    /* Muted: #6B7280 → oklch(0.556 0.011 264) */
+    --muted: 0.965 0.005 247;
+    --muted-foreground: 0.556 0.011 264;
+    /* Accent: purple light */
+    --accent: 0.94 0.04 293;
+    --accent-foreground: 0.491 0.27 293;
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+    /* Border: #E5E7EB → oklch(0.922 0.006 264) */
+    --border: 0.922 0.006 264;
+    --input: 0.922 0.006 264;
+    --ring: 0.491 0.27 293;
+    /* Success green: #16A34A → oklch(0.6 0.167 145) */
+    --success: 0.6 0.167 145;
+    --success-foreground: 1 0 0;
+    /* Charts */
+    --chart-1: 0.491 0.27 293;
+    --chart-2: 0.6 0.167 145;
+    --chart-3: 0.7 0.15 50;
+    --chart-4: 0.65 0.2 230;
+    --chart-5: 0.769 0.188 70.08;
+    /* Sidebar: #0B1220 → oklch(0.155 0.028 264) */
+    --sidebar: 0.155 0.028 264;
+    --sidebar-foreground: 0.92 0.01 264;
+    --sidebar-primary: 0.491 0.27 293;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.22 0.04 293;
+    --sidebar-accent-foreground: 0.92 0.01 264;
+    --sidebar-border: 0.25 0.04 264;
+    --sidebar-ring: 0.491 0.27 293;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: "Inter", sans-serif;
+  }
+}
+
+@layer utilities {
+  .glow-purple {
+    box-shadow: 0 0 0 2px oklch(0.491 0.27 293), 0 0 20px 4px
+      oklch(0.491 0.27 293 / 0.35);
+  }
+  .glow-gold {
+    box-shadow: 0 0 0 2px oklch(0.75 0.18 75), 0 0 20px 4px
+      oklch(0.75 0.18 75 / 0.25);
+  }
+  .gradient-purple {
+    background: linear-gradient(
+      135deg,
+      oklch(0.491 0.27 293) 0%,
+      oklch(0.6 0.22 293) 100%
+    );
+  }
+  .gradient-sidebar {
+    background: linear-gradient(
+      180deg,
+      oklch(0.12 0.03 264) 0%,
+      oklch(0.18 0.025 264) 100%
+    );
+  }
+  .text-success {
+    color: oklch(var(--success));
+  }
+  .bg-success {
+    background-color: oklch(var(--success));
+  }
+  .spinner {
+    @apply animate-spin border-4 rounded-full w-8 h-8;
+    border-color: oklch(0.491 0.27 293);
+    border-top-color: transparent;
+  }
+}
